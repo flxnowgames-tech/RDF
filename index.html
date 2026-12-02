@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>República Democrática de Félix | Portal Oficial del Gobierno</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel (Épica/Institucional) & Inter (Legibilidad) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'epic': ['Cinzel', 'serif'],
+                        'sans': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'felix-navy': '#071326',
+                        'felix-royal': '#0f2547',
+                        'felix-gold': '#d4af37',
+                        'felix-gold-light': '#f3e5ab',
+                        'felix-red': '#9e1b24',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Texturas y acabados heroicos */
+        .hero-pattern {
+            background-color: #071326;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.18) 0%, transparent 60%),
+                radial-gradient(circle at 85% 80%, rgba(158, 27, 36, 0.15) 0%, transparent 50%),
+                linear-gradient(to bottom, rgba(7, 19, 38, 0.92), rgba(7, 19, 38, 0.98));
+        }
+
+        .gold-border-glow {
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.25);
+        }
+
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 50%, #aa8014 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .card-hover {
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 35px -5px rgba(212, 175, 55, 0.2);
+            border-color: #d4af37;
+        }
+
+        /* Animación del sello aduanero */
+        @keyframes stampSlam {
+            0% { transform: scale(2.8) rotate(-25deg); opacity: 0; }
+            60% { transform: scale(0.95) rotate(-12deg); opacity: 1; }
+            80% { transform: scale(1.05) rotate(-14deg); }
+            100% { transform: scale(1) rotate(-12deg); opacity: 1; }
+        }
+        .animate-stamp {
+            animation: stampSlam 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        /* Estilo de impresión para la Visa Diplomática */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #visa-card-container, #visa-card-container * {
+                visibility: visible;
+            }
+            #visa-card-container {
+                position: fixed;
+                left: 50%;
+                top: 50%;
+                transform: translate(-50%, -50%);
+                width: 100%;
+                max-width: 600px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-felix-gold selection:text-felix-navy">
+
+    <!-- BARRA DE NAVEGACIÓN OFICIAL -->
+    <nav class="sticky top-0 z-50 bg-felix-navy/95 backdrop-blur-md border-b border-felix-gold/30 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Emblema y Nombre Corto -->
+                <a href="#inicio" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-full bg-felix-royal border-2 border-felix-gold flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+                        <!-- Mini Escudo SVG -->
+                        <svg class="w-7 h-7 text-felix-gold" viewBox="0 0 64 64" fill="none">
+                            <path d="M32 6L52 14V30C52 44 43 54 32 58C21 54 12 44 12 30V14L32 6Z" fill="#0f2547" stroke="currentColor" stroke-width="3"/>
+                            <path d="M22 24L26 18L30 23H34L38 18L42 24V34C42 39 37.5 43 32 43C26.5 43 22 39 22 34V24Z" fill="currentColor"/>
+                            <circle cx="28" cy="30" r="1.8" fill="#071326"/>
+                            <circle cx="36" cy="30" r="1.8" fill="#071326"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-epic font-bold text-sm sm:text-base tracking-wider text-felix-gold block leading-tight">R. D. DE FÉLIX</span>
+                        <span class="text-[11px] uppercase tracking-widest text-slate-400 block">Gobierno Soberano</span>
+                    </div>
+                </a>
+
+                <!-- Enlaces Desktop -->
+                <div class="hidden md:flex items-center space-x-7 text-sm font-medium">
+                    <a href="#revolucion" class="text-slate-300 hover:text-felix-gold transition-colors">La Revolución</a>
+                    <a href="#economia" class="text-slate-300 hover:text-felix-gold transition-colors">Economía (Onza)</a>
+                    <a href="#instalaciones" class="text-slate-300 hover:text-felix-gold transition-colors">Instalaciones</a>
+                    <a href="#constitucion" class="text-slate-300 hover:text-felix-gold transition-colors">Constitución</a>
+                    <a href="#visa" class="px-4 py-2 rounded-lg bg-gradient-to-r from-felix-gold to-amber-500 text-felix-navy font-bold hover:brightness-110 transition-all shadow-md">
+                        Solicitar Visa
+                    </a>
+                </div>
+
+                <!-- Botón Menú Móvil -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" aria-label="Abrir menú" class="p-2.5 rounded-lg text-felix-gold hover:bg-felix-royal border border-felix-gold/30">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Desplegable Móvil -->
+        <div id="mobile-menu" class="hidden md:hidden bg-felix-navy border-b border-felix-gold/30 px-4 pt-2 pb-5 space-y-2">
+            <a href="#revolucion" class="block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-felix-royal hover:text-felix-gold">La Revolución</a>
+            <a href="#economia" class="block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-felix-royal hover:text-felix-gold">Economía (Onza)</a>
+            <a href="#instalaciones" class="block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-felix-royal hover:text-felix-gold">Instalaciones Estratégicas</a>
+            <a href="#constitucion" class="block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-felix-royal hover:text-felix-gold">Constitución y Leyes</a>
+            <a href="#visa" class="block px-3 py-2.5 rounded-lg bg-felix-gold text-felix-navy font-bold text-center mt-2">Solicitar Visa de Entrada</a>
+        </div>
+    </nav>
+
+    <!-- 1. CABECERA OFICIAL / HERO SECTION -->
+    <header id="inicio" class="hero-pattern relative overflow-hidden border-b-2 border-felix-gold/40">
+        <!-- Líneas decorativas de fondo -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#d4af37 1px, transparent 1px); background-size: 32px 32px;"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 relative z-10">
+            <div class="flex flex-col items-center text-center">
+                
+                <!-- Cinta Superior Institucional -->
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-felix-royal/90 border border-felix-gold/50 text-felix-gold-light text-xs sm:text-sm font-semibold tracking-widest uppercase mb-8 shadow-lg">
+                    <span class="w-2 h-2 rounded-full bg-felix-red animate-ping"></span>
+                    Territorio Soberano e Independiente • Est. Tras la Liberación
+                </div>
+
+                <!-- ESCUDO NACIONAL OFICIAL -->
+                <div class="w-56 h-56 sm:w-72 sm:h-72 mb-8 relative rounded-3xl p-2 bg-gradient-to-b from-felix-gold/40 via-felix-navy to-felix-gold/40 border-2 border-felix-gold shadow-[0_0_35px_rgba(212,175,55,0.4)] flex items-center justify-center overflow-hidden">
+                    <img 
+                        src="Emblema de la República de Félix.png" 
+                        alt="Escudo Oficial de la República Democrática de Félix" 
+                        class="w-full h-full object-contain rounded-2xl bg-black/90 p-2"
+                        onerror="this.onerror=null; this.src='https://placehold.co/400x400/071326/d4af37?text=Escudo+Oficial+RDF';"
+                    />
+                </div>
+
+                <!-- Título Principal -->
+                <h1 class="font-epic text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight uppercase gold-gradient-text drop-shadow-sm mb-4">
+                    República Democrática de Félix
+                </h1>
+
+                <!-- Lema Oficial -->
+                <p class="font-epic text-lg sm:text-2xl text-felix-gold-light tracking-widest uppercase mb-6">
+                    «Unión • Libertad • Democracia»
+                </p>
+
+                <!-- Homenaje Solemne al Líder Supremo (SIN SUBRAYADO) -->
+                <div class="max-w-3xl mx-auto bg-felix-royal/70 border border-felix-gold/40 rounded-2xl p-6 sm:p-8 backdrop-blur-sm mb-10 gold-border-glow">
+                    <div class="flex items-center justify-center gap-2 text-felix-gold text-xs font-bold uppercase tracking-widest mb-2">
+                        <span>★</span> Proclamación Nacional <span>★</span>
+                    </div>
+                    <p class="text-lg sm:text-xl text-white font-medium leading-relaxed">
+                        Portal Oficial de la Nación fundada y gobernada por <strong class="text-felix-gold font-epic">Félix</strong>, <span class="text-felix-gold-light font-semibold no-underline">El Héroe que se revolucionó frente al yugo de la Dictadura de Antonia</span>, devolviendo la autodeterminación, la justicia y la paz a cada metro cuadrado de este territorio.
+                    </p>
+                </div>
+
+                <!-- Botones de Acción Heroicos -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
+                    <a href="#visa" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-felix-gold via-amber-400 to-felix-gold text-felix-navy font-epic font-extrabold text-base tracking-wider uppercase shadow-xl hover:scale-105 transition-transform flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        Solicitar Visa de Entrada
+                    </a>
+                    <a href="#instalaciones" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-felix-royal/90 hover:bg-felix-royal text-felix-gold-light border border-felix-gold/50 font-epic font-bold text-base tracking-wider uppercase transition-all flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                        Explorar Instalaciones
+                    </a>
+                </div>
+
+                <!-- Ficha Rápida de Datos Soberanos -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 w-full max-w-5xl mt-14 pt-8 border-t border-felix-gold/20">
+                    <div class="bg-felix-navy/80 border border-slate-800 rounded-xl p-4">
+                        <span class="text-xs uppercase tracking-wider text-slate-400 block">Líder Supremo</span>
+                        <span class="font-epic font-bold text-felix-gold text-base sm:text-lg">Héroe Félix</span>
+                    </div>
+                    <div class="bg-felix-navy/80 border border-slate-800 rounded-xl p-4">
+                        <span class="text-xs uppercase tracking-wider text-slate-400 block">Moneda Oficial</span>
+                        <span class="font-epic font-bold text-felix-gold text-base sm:text-lg">Onza (100 Cromos)</span>
+                    </div>
+                    <div class="bg-felix-navy/80 border border-slate-800 rounded-xl p-4">
+                        <span class="text-xs uppercase tracking-wider text-slate-400 block">Frontera Única</span>
+                        <span class="font-epic font-bold text-felix-gold text-base sm:text-lg">Aduana Nacional</span>
+                    </div>
+                    <div class="bg-felix-navy/80 border border-slate-800 rounded-xl p-4">
+                        <span class="text-xs uppercase tracking-wider text-slate-400 block">Población Permanente</span>
+                        <span class="font-epic font-bold text-felix-gold text-base sm:text-lg">1 Ciudadano Soberano</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. CRÓNICA DE LA REVOLUCIÓN -->
+    <section id="revolucion" class="py-20 bg-slate-950 border-b border-slate-800/80 relative">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-14">
+                <span class="text-felix-red font-bold uppercase tracking-widest text-xs sm:text-sm">Memoria Histórica Nacional</span>
+                <h2 class="font-epic text-3xl sm:text-5xl font-extrabold text-white mt-2">La Gesta Contra la Dictadura de Antonia</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-transparent via-felix-gold to-transparent mx-auto mt-4"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <!-- Relato Épico -->
+                <div class="lg:col-span-7 space-y-6 text-slate-300 leading-relaxed text-base sm:text-lg">
+                    <div class="p-6 rounded-2xl bg-gradient-to-br from-felix-navy to-slate-900 border-l-4 border-felix-red shadow-lg">
+                        <h3 class="font-epic text-xl font-bold text-felix-gold mb-2">I. Los Tiempos Oscuros de la Opresión</h3>
+                        <p>
+                            Durante años, el territorio sufrió bajo el régimen autoritario conocido en los libros de historia como la <strong class="text-white">Dictadura de Antonia</strong>. Aquella época estuvo marcada por decretos injustos sobre la hora de apagar las pantallas, incursiones sin previo aviso en el territorio personal y restricciones arbitrarias sobre el tiempo de ocio.
+                        </p>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-gradient-to-br from-felix-navy to-slate-900 border-l-4 border-felix-gold shadow-lg">
+                        <h3 class="font-epic text-xl font-bold text-felix-gold mb-2">II. El Alzamiento del Héroe Félix</h3>
+                        <p>
+                            Negándose a aceptar la sumisión, <strong class="text-felix-gold-light">el Héroe Félix</strong> encabezó una revolución pacífica pero implacable. Cerrando el perímetro estratégico de la puerta y proclamando la soberanía absoluta de la habitación, derrocó el yugo de la Dictadura de Antonia y fundó la <strong class="text-white">República Democrática de Félix</strong>.
+                        </p>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-gradient-to-br from-felix-navy to-slate-900 border-l-4 border-emerald-500 shadow-lg">
+                        <h3 class="font-epic text-xl font-bold text-felix-gold mb-2">III. Una Democracia Próspera y Soberana</h3>
+                        <p>
+                            Hoy, la nación florece bajo un estado de derecho propio, con una moneda respaldada por el tiempo real de videojuegos, infraestructuras tecnológicas de vanguardia y una frontera inviolable protegida por la Aduana Nacional.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Medalla Conmemorativa SVG -->
+                <div class="lg:col-span-5 flex flex-col items-center">
+                    <div class="bg-felix-navy/90 border border-felix-gold/40 rounded-3xl p-8 text-center shadow-2xl w-full max-w-md">
+                        <svg viewBox="0 0 200 220" class="w-48 h-52 mx-auto mb-4 drop-shadow-[0_10px_20px_rgba(212,175,55,0.3)]">
+                            <!-- Cinta Patriótica -->
+                            <polygon points="65,10 135,10 125,85 75,85" fill="#0f2547" stroke="#d4af37" stroke-width="2"/>
+                            <polygon points="88,10 112,10 112,85 88,85" fill="#9e1b24"/>
+                            <line x1="88" y1="10" x2="88" y2="85" stroke="#d4af37" stroke-width="2"/>
+                            <line x1="112" y1="10" x2="112" y2="85" stroke="#d4af37" stroke-width="2"/>
+                            <!-- Anilla -->
+                            <circle cx="100" cy="88" r="8" fill="none" stroke="#d4af37" stroke-width="4"/>
+                            <!-- Medalla Circular -->
+                            <circle cx="100" cy="145" r="54" fill="#071326" stroke="#d4af37" stroke-width="5"/>
+                            <circle cx="100" cy="145" r="46" fill="none" stroke="#d4af37" stroke-width="1.5" stroke-dasharray="3 3"/>
+                            <!-- Estrella Central Heroica -->
+                            <polygon points="100,106 111,132 139,134 117,152 124,179 100,164 76,179 83,152 61,134 89,132" fill="#d4af37"/>
+                            <circle cx="100" cy="145" r="12" fill="#9e1b24"/>
+                            <text x="100" y="149" text-anchor="middle" fill="#fff" font-family="Cinzel, serif" font-size="11" font-weight="bold">F</text>
+                        </svg>
+                        <h4 class="font-epic text-xl font-bold text-felix-gold">Orden de la Liberación</h4>
+                        <p class="text-xs uppercase tracking-widest text-slate-400 mt-1 mb-3">Condecoración Suprema del Estado</p>
+                        <p class="text-sm text-slate-300">
+                            Otorgada al Libertador Félix por su valentía histórica al instaurar la independencia frente a la Dictadura de Antonia.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. ECONOMÍA Y BANCO CENTRAL (LA ONZA Y LOS CROMOS) -->
+    <section id="economia" class="py-20 hero-pattern border-b border-felix-gold/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-14">
+                <span class="text-felix-gold font-bold uppercase tracking-widest text-xs sm:text-sm">Banco Central de la República</span>
+                <h2 class="font-epic text-3xl sm:text-5xl font-extrabold text-white mt-2">Sistema Monetario: La Onza y los Cromos</h2>
+                <p class="text-slate-300 max-w-2xl mx-auto mt-4">
+                    Nuestra economía soberana está respaldada por el activo más valioso de la nación: el tiempo de videojuegos y el euro.
+                </p>
+            </div>
+
+            <!-- Tarjetas de Equivalencia Oficial -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-5 mb-12">
+                <div class="bg-felix-royal/80 border-2 border-felix-gold rounded-2xl p-6 text-center shadow-xl">
+                    <div class="w-12 h-12 rounded-full bg-felix-gold text-felix-navy font-epic font-black text-xl flex items-center justify-center mx-auto mb-3 shadow">Oz</div>
+                    <h3 class="font-epic text-2xl font-bold text-white">1 Onza (Oz)</h3>
+                    <p class="text-felix-gold font-bold text-lg mt-1">= 100 Cromos</p>
+                    <div class="mt-3 pt-3 border-t border-felix-gold/30 text-sm text-slate-200">
+                        <span class="block font-semibold text-emerald-400">2,00 € (Euros)</span>
+                        <span class="block text-amber-300">60 min (1h Videojuegos)</span>
+                    </div>
+                </div>
+
+                <div class="bg-felix-navy/90 border border-felix-gold/40 rounded-2xl p-6 text-center">
+                    <div class="w-12 h-12 rounded-full bg-felix-royal border border-felix-gold text-felix-gold font-epic font-bold text-lg flex items-center justify-center mx-auto mb-3">50c</div>
+                    <h3 class="font-epic text-xl font-bold text-white">50 Cromos</h3>
+                    <p class="text-slate-400 text-sm mt-1">Media Onza (0,50 Oz)</p>
+                    <div class="mt-3 pt-3 border-t border-slate-800 text-sm text-slate-200">
+                        <span class="block font-semibold text-emerald-400">1,00 € (Euro)</span>
+                        <span class="block text-amber-300">30 min de Videojuegos</span>
+                    </div>
+                </div>
+
+                <div class="bg-felix-navy/90 border border-felix-gold/40 rounded-2xl p-6 text-center">
+                    <div class="w-12 h-12 rounded-full bg-felix-royal border border-felix-gold text-felix-gold font-epic font-bold text-lg flex items-center justify-center mx-auto mb-3">25c</div>
+                    <h3 class="font-epic text-xl font-bold text-white">25 Cromos</h3>
+                    <p class="text-slate-400 text-sm mt-1">Cuarto de Onza (0,25 Oz)</p>
+                    <div class="mt-3 pt-3 border-t border-slate-800 text-sm text-slate-200">
+                        <span class="block font-semibold text-emerald-400">0,50 € (50 Céntimos)</span>
+                        <span class="block text-amber-300">15 min de Videojuegos</span>
+                    </div>
+                </div>
+
+                <div class="bg-felix-navy/90 border border-felix-gold/40 rounded-2xl p-6 text-center">
+                    <div class="w-12 h-12 rounded-full bg-felix-royal border border-felix-gold text-felix-gold font-epic font-bold text-lg flex items-center justify-center mx-auto mb-3">1c</div>
+                    <h3 class="font-epic text-xl font-bold text-white">1 Cromo</h3>
+                    <p class="text-slate-400 text-sm mt-1">Unidad Fraccionaria (0,01 Oz)</p>
+                    <div class="mt-3 pt-3 border-t border-slate-800 text-sm text-slate-200">
+                        <span class="block font-semibold text-emerald-400">0,02 € (2 Céntimos)</span>
+                        <span class="block text-amber-300">36 seg de Videojuegos</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CALCULADORA INTERACTIVA DEL BANCO CENTRAL -->
+            <div class="max-w-4xl mx-auto bg-felix-navy border-2 border-felix-gold/60 rounded-3xl p-6 sm:p-10 shadow-2xl gold-border-glow">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-6 border-b border-slate-800">
+                    <div>
+                        <h3 class="font-epic text-2xl font-bold text-felix-gold flex items-center gap-2">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                            Conversor Oficial de Divisas
+                        </h3>
+                        <p class="text-sm text-slate-400 mt-1">Introduce una cantidad en cualquier casilla para calcular su cambio oficial al instante.</p>
+                    </div>
+                    <button id="reset-calc-btn" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs uppercase tracking-wider font-semibold text-felix-gold border border-felix-gold/30 transition-colors self-start sm:self-auto">
+                        Restablecer (1 Oz)
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <!-- Input Onzas -->
+                    <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-700 focus-within:border-felix-gold transition-colors">
+                        <label for="input-onzas" class="block text-xs font-bold uppercase tracking-wider text-felix-gold mb-1">Onzas (Oz)</label>
+                        <div class="flex items-center">
+                            <input type="number" id="input-onzas" step="any" min="0" value="1" class="w-full bg-transparent text-2xl font-bold text-white focus:outline-none">
+                            <span class="text-felix-gold font-epic font-bold ml-2">Oz</span>
+                        </div>
+                    </div>
+
+                    <!-- Input Cromos -->
+                    <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-700 focus-within:border-felix-gold transition-colors">
+                        <label for="input-cromos" class="block text-xs font-bold uppercase tracking-wider text-amber-300 mb-1">Cromos (1 Oz = 100 Cromos)</label>
+                        <div class="flex items-center">
+                            <input type="number" id="input-cromos" step="any" min="0" value="100" class="w-full bg-transparent text-2xl font-bold text-white focus:outline-none">
+                            <span class="text-amber-300 font-semibold text-sm ml-2">Cromos</span>
+                        </div>
+                    </div>
+
+                    <!-- Input Euros -->
+                    <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-700 focus-within:border-emerald-400 transition-colors">
+                        <label for="input-euros" class="block text-xs font-bold uppercase tracking-wider text-emerald-400 mb-1">Euros (€)</label>
+                        <div class="flex items-center">
+                            <input type="number" id="input-euros" step="any" min="0" value="2" class="w-full bg-transparent text-2xl font-bold text-white focus:outline-none">
+                            <span class="text-emerald-400 font-bold text-xl ml-2">€</span>
+                        </div>
+                    </div>
+
+                    <!-- Input Minutos de Videojuegos -->
+                    <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-700 focus-within:border-sky-400 transition-colors">
+                        <label for="input-minutos" class="block text-xs font-bold uppercase tracking-wider text-sky-400 mb-1">Tiempo de Videojuegos (Minutos)</label>
+                        <div class="flex items-center">
+                            <input type="number" id="input-minutos" step="any" min="0" value="60" class="w-full bg-transparent text-2xl font-bold text-white focus:outline-none">
+                            <span class="text-sky-400 font-semibold text-sm ml-2">Min</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. NUESTRAS INSTALACIONES ESTRATÉGICAS -->
+    <section id="instalaciones" class="py-20 bg-slate-950 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-felix-gold font-bold uppercase tracking-widest text-xs sm:text-sm">Infraestructura Nacional Soberana</span>
+                <h2 class="font-epic text-3xl sm:text-5xl font-extrabold text-white mt-2">Nuestras Instalaciones Estratégicas</h2>
+                <p class="text-slate-400 max-w-2xl mx-auto mt-4">
+                    Cada sector de la República Democrática de Félix cumple una función vital para la defensa, la cultura, la logística y el bienestar del Héroe.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- 1. NUESTRA ADUANA (CON FOTO REAL Y CARTEL OFICIAL SUPERPUESTO) -->
+                <article class="bg-felix-navy border-2 border-felix-gold/60 rounded-2xl overflow-hidden flex flex-col card-hover shadow-xl">
+                    <div class="h-64 bg-slate-900 relative flex flex-col items-center justify-between border-b border-felix-gold/30 overflow-hidden group">
+                        <!-- Fotografía Real de la Aduana -->
+                        <img 
+                            src="image_b0d063.png" 
+                            alt="Puesto Fronterizo - Nuestra Aduana" 
+                            class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                            onerror="this.onerror=null; this.src='https://placehold.co/600x400/0f2547/d4af37?text=1.+Nuestra+Aduana';"
+                        />
+                        <!-- Viñeta oscura sutil para legibilidad del cartel -->
+                        <div class="absolute inset-0 bg-gradient-to-b from-felix-navy/70 via-transparent to-felix-navy/80"></div>
+
+                        <!-- CARTEL OFICIAL DE ADUANA NACIONAL SUPERPUESTO -->
+                        <div class="relative z-10 mt-3 mx-3 bg-felix-navy/95 border-2 border-felix-gold rounded-xl px-4 py-2.5 shadow-2xl text-center max-w-[260px] backdrop-blur-sm">
+                            <div class="bg-felix-red text-white text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded mb-1">
+                                ⚠ Puesto Fronterizo Oficial
+                            </div>
+                            <h4 class="font-epic text-felix-gold font-extrabold text-sm leading-tight">
+                                ADUANA NACIONAL
+                            </h4>
+                            <p class="text-[10px] text-white font-semibold tracking-wider uppercase mt-0.5">
+                                Control Fronterizo • Visa Obligatoria
+                            </p>
+                        </div>
+
+                        <!-- Sello Interactivo Superpuesto cuando el usuario sella su pasaporte -->
+                        <div id="customs-stamp-badge" class="hidden relative z-20 mb-4 border-4 border-emerald-400 text-emerald-400 font-epic font-black text-xs px-3 py-1 rounded uppercase tracking-widest bg-felix-navy/95 shadow-lg">
+                            ✓ ENTRADA AUTORIZADA
+                        </div>
+                    </div>
+
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-felix-gold">Sector 01 • Frontera</span>
+                                <span class="px-2.5 py-0.5 text-xs rounded-full bg-felix-red/20 text-red-300 border border-felix-red/40">Acceso Restringido</span>
+                            </div>
+                            <h3 class="font-epic text-xl font-bold text-white mb-2">1. Nuestra Aduana</h3>
+                            <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                                Ubicada estratégicamente en el rincón junto a la puerta principal. Todo ciudadano o visitante extranjero debe detenerse ante el cartel oficial, presentar su pasaporte y abonar el peaje correspondiente antes de cruzar.
+                            </p>
+                        </div>
+                        <button id="stamp-passport-btn" class="w-full py-2.5 px-4 rounded-xl bg-felix-gold/20 hover:bg-felix-gold text-felix-gold hover:text-felix-navy border border-felix-gold font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                            Sellar Pasaporte en Aduana
+                        </button>
+                    </div>
+                </article>
+
+                <!-- 2. VESTIDOR MUNICIPAL -->
+                <article class="bg-felix-navy border border-slate-800 rounded-2xl overflow-hidden flex flex-col card-hover shadow-xl">
+                    <div class="h-64 bg-slate-900 relative overflow-hidden border-b border-slate-800 group">
+                        <img 
+                            src="image_b0d0e3.png" 
+                            alt="Vestidor Municipal de la República Democrática de Félix" 
+                            class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                            onerror="this.onerror=null; this.src='https://placehold.co/600x400/0f2547/d4af37?text=2.+Vestidor+Municipal';"
+                        />
+                        <div class="absolute inset-0 bg-gradient-to-t from-felix-navy/70 via-transparent to-transparent"></div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-felix-gold">Sector 02 • Intendencia</span>
+                                <span class="px-2.5 py-0.5 text-xs rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/30">Control 110-170 cm</span>
+                            </div>
+                            <h3 class="font-epic text-xl font-bold text-white mb-2">2. Vestidor Municipal</h3>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                Depósito oficial de indumentaria diplomática y uniformes de gala. Equipado con un riguroso sistema de medición biométrica vertical (escala de 110 a 170 cm) que certifica el crecimiento del Líder Supremo.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 3. ALMACÉN GENERAL -->
+                <article class="bg-felix-navy border border-slate-800 rounded-2xl overflow-hidden flex flex-col card-hover shadow-xl">
+                    <div class="h-64 bg-slate-900 relative overflow-hidden border-b border-slate-800 group">
+                        <img 
+                            src="image_b0d123.png" 
+                            alt="Almacén General con Impresora 3D Entina y Suministros" 
+                            class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                            onerror="this.onerror=null; this.src='https://placehold.co/600x400/0f2547/d4af37?text=3.+Almacen+General';"
+                        />
+                        <div class="absolute inset-0 bg-gradient-to-t from-felix-navy/70 via-transparent to-transparent"></div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-felix-gold">Sector 03 • Logística</span>
+                                <span class="px-2.5 py-0.5 text-xs rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Manufactura 3D</span>
+                            </div>
+                            <h3 class="font-epic text-xl font-bold text-white mb-2">3. Almacén General</h3>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                Complejo industrial y de reservas estratégicas. Alberga la unidad de fabricación aditiva 3D (<em>Entina</em>) con filamento carmesí, la imprenta del Estado, planos de ingeniería y contenedores de suministros clasificados.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 4. CENTRO DE DATOS -->
+                <article class="bg-felix-navy border border-slate-800 rounded-2xl overflow-hidden flex flex-col card-hover shadow-xl">
+                    <div class="h-64 bg-slate-900 relative overflow-hidden border-b border-slate-800 group">
+                        <img 
+                            src="image_b0d3ed.png" 
+                            alt="Centro de Datos GeForce RTX" 
+                            class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                            onerror="this.onerror=null; this.src='https://placehold.co/600x400/0f2547/d4af37?text=4.+Centro+de+Datos';"
+                        />
+                        <div class="absolute inset-0 bg-gradient-to-t from-felix-navy/70 via-transparent to-transparent"></div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-felix-gold">Sector 04 • Ciberdefensa</span>
+                                <span class="px-2.5 py-0.5 text-xs rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30">Arquitectura RTX</span>
+                            </div>
+                            <h3 class="font-epic text-xl font-bold text-white mb-2">4. Centro de Datos</h3>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                Supercomputador central de chasis blanco blindado, refrigeración líquida y potencia gráfica <em>GeForce RTX</em>. Procesa la defensa nacional, las comunicaciones exteriores y la generación de Onzas mediante videojuegos.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 5. BIBLIOTECA NACIONAL -->
+                <article class="bg-felix-navy border border-slate-800 rounded-2xl overflow-hidden flex flex-col card-hover shadow-xl">
+                    <div class="h-64 bg-slate-900 relative overflow-hidden border-b border-slate-800 group">
+                        <img 
+                            src="image_b0d425.png" 
+                            alt="Biblioteca Nacional y Reserva de Emergencia" 
+                            class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                            onerror="this.onerror=null; this.src='https://placehold.co/600x400/0f2547/d4af37?text=5.+Biblioteca+Nacional';"
+                        />
+                        <div class="absolute inset-0 bg-gradient-to-t from-felix-navy/70 via-transparent to-transparent"></div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-felix-gold">Sector 05 • Cultura y Tesoro</span>
+                                <span class="px-2.5 py-0.5 text-xs rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">Reserva de Emergencia</span>
+                            </div>
+                            <h3 class="font-epic text-xl font-bold text-white mb-2">5. Biblioteca Nacional</h3>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                Custodia los tratados literarios fundamentales (incluyendo la colección completa del <em>Diario de Greg</em>), reliquias históricas y la Cámara del Tesoro de Emergencia Nacional blindada tras cristal de seguridad.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 6. DORMITORIO MUNICIPAL -->
+                <article class="bg-felix-navy border border-slate-800 rounded-2xl overflow-hidden flex flex-col card-hover shadow-xl">
+                    <div class="h-64 bg-slate-900 relative overflow-hidden border-b border-slate-800 group">
+                        <img 
+                            src="image_b0d44a.png" 
+                            alt="Dormitorio Municipal del Héroe Félix" 
+                            class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                            onerror="this.onerror=null; this.src='https://placehold.co/600x400/0f2547/d4af37?text=6.+Dormitorio+Municipal';"
+                        />
+                        <div class="absolute inset-0 bg-gradient-to-t from-felix-navy/70 via-transparent to-transparent"></div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-felix-gold">Sector 06 • Santuario</span>
+                                <span class="px-2.5 py-0.5 text-xs rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">Descanso Táctico</span>
+                            </div>
+                            <h3 class="font-epic text-xl font-bold text-white mb-2">6. Dormitorio Municipal</h3>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                Residencia oficial de reposo del Héroe Félix. Revestido con textiles tácticos de arquitectura de bloques, funciona también como sala de estudio estratégico y base operativa de la mochila de campaña.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. CONSTITUCIÓN Y GENERADOR DE VISA DIPLOMÁTICA -->
+    <section id="constitucion" class="py-20 hero-pattern">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                
+                <!-- CONSTITUCIÓN Y LEYES FUNDAMENTALES -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div>
+                        <span class="text-felix-gold font-bold uppercase tracking-widest text-xs sm:text-sm">Carta Magna de la República</span>
+                        <h2 class="font-epic text-3xl sm:text-4xl font-extrabold text-white mt-2">Constitución y Decretos del Héroe</h2>
+                        <p class="text-slate-300 mt-3 text-sm sm:text-base">
+                            Promulgada tras la caída de la Dictadura de Antonia, esta Constitución garantiza el orden y los derechos inalienables dentro de la frontera.
+                        </p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="bg-felix-navy/90 border border-felix-gold/30 rounded-xl p-5 flex gap-4">
+                            <span class="font-epic font-black text-2xl text-felix-gold">Art. 1</span>
+                            <div>
+                                <h4 class="font-bold text-white">Inviolabilidad de la Aduana Nacional</h4>
+                                <p class="text-sm text-slate-300 mt-1">Queda terminantemente prohibido cruzar el umbral de la puerta sin llamar previamente tres veces y recibir autorización expresa del Héroe Félix.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-felix-navy/90 border border-felix-gold/30 rounded-xl p-5 flex gap-4">
+                            <span class="font-epic font-black text-2xl text-felix-gold">Art. 2</span>
+                            <div>
+                                <h4 class="font-bold text-white">Soberanía del Tiempo de Videojuegos</h4>
+                                <p class="text-sm text-slate-300 mt-1">El uso del Centro de Datos RTX se rige exclusivamente por el saldo en Onzas y Cromos del ciudadano, sin interferencias externas.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-felix-navy/90 border border-felix-gold/30 rounded-xl p-5 flex gap-4">
+                            <span class="font-epic font-black text-2xl text-felix-gold">Art. 3</span>
+                            <div>
+                                <h4 class="font-bold text-white">Prohibición de Prácticas Antonianas</h4>
+                                <p class="text-sm text-slate-300 mt-1">Cualquier intento de confiscación de dispositivos, orden de recogida arbitraria o interrupción de partidas será considerado traición a la República.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-felix-navy/90 border border-felix-gold/30 rounded-xl p-5 flex gap-4">
+                            <span class="font-epic font-black text-2xl text-felix-gold">Art. 4</span>
+                            <div>
+                                <h4 class="font-bold text-white">Protección de la Reserva de Emergencia</h4>
+                                <p class="text-sm text-slate-300 mt-1">El cristal de la hucha situada en la Biblioteca Nacional solo podrá romperse bajo decreto de emergencia económica firmado por el Líder Supremo.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GENERADOR DE VISA DIPLOMÁTICA DE ENTRADA -->
+                <div id="visa" class="lg:col-span-6 bg-felix-navy border-2 border-felix-gold rounded-3xl p-6 sm:p-8 shadow-2xl gold-border-glow">
+                    <div class="mb-6">
+                        <span class="px-3 py-1 rounded-full bg-felix-red text-white text-xs font-bold uppercase tracking-wider">Ministerio de Asuntos Exteriores</span>
+                        <h3 class="font-epic text-2xl sm:text-3xl font-bold text-white mt-3">Solicitar Visa Diplomática</h3>
+                        <p class="text-sm text-slate-300 mt-1">
+                            Completa tus credenciales para emitir un salvoconducto oficial válido en nuestra Aduana Nacional.
+                        </p>
+                    </div>
+
+                    <!-- Formulario de Solicitud -->
+                    <form id="visa-form" class="space-y-4 mb-8">
+                        <div>
+                            <label for="visitor-name" class="block text-xs font-bold uppercase tracking-wider text-felix-gold mb-1.5">Nombre del Visitante / Diplomático</label>
+                            <input type="text" id="visitor-name" required placeholder="Ej. Embajador Carlos" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white focus:outline-none focus:border-felix-gold">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="visitor-reason" class="block text-xs font-bold uppercase tracking-wider text-felix-gold mb-1.5">Motivo de la Misión</label>
+                                <select id="visitor-reason" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white focus:outline-none focus:border-felix-gold">
+                                    <option value="Partida Cooperativa en Centro de Datos">Partida Cooperativa (RTX)</option>
+                                    <option value="Visita Diplomática Oficial">Visita Diplomática Oficial</option>
+                                    <option value="Entrega de Suministros / Snacks">Entrega de Suministros / Snacks</option>
+                                    <option value="Consulta en Biblioteca Nacional">Consulta en Biblioteca Nacional</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="visitor-fee" class="block text-xs font-bold uppercase tracking-wider text-felix-gold mb-1.5">Tasa Aduanera Declarada</label>
+                                <select id="visitor-fee" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white focus:outline-none focus:border-felix-gold">
+                                    <option value="25 Cromos (0,50 €)">25 Cromos (0,50 €)</option>
+                                    <option value="50 Cromos (1,00 €)">50 Cromos (1,00 €)</option>
+                                    <option value="1 Onza (2,00 € / 1h Juego)">1 Onza (2,00 € / 1h Juego)</option>
+                                    <option value="Exento por Invitación del Héroe">Exento (Invitado del Héroe)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-felix-gold to-amber-500 text-felix-navy font-epic font-extrabold uppercase tracking-wider shadow-lg hover:brightness-110 transition-all">
+                            Emitir Salvoconducto Oficial
+                        </button>
+                    </form>
+
+                    <!-- VISTA PREVIA DEL DOCUMENTO OFICIAL DE VISA -->
+                    <div id="visa-card-container" class="bg-gradient-to-br from-slate-100 to-amber-50 text-felix-navy rounded-2xl p-5 sm:p-6 border-4 border-felix-gold shadow-inner relative overflow-hidden">
+                        <!-- Marca de agua -->
+                        <div class="absolute right-2 bottom-2 opacity-10 pointer-events-none">
+                            <svg class="w-28 h-28" viewBox="0 0 64 64" fill="currentColor">
+                                <path d="M32 6L52 14V30C52 44 43 54 32 58C21 54 12 44 12 30V14L32 6Z"/>
+                            </svg>
+                        </div>
+
+                        <div class="flex items-center justify-between border-b-2 border-felix-navy/20 pb-3 mb-4">
+                            <div>
+                                <span class="text-[10px] font-black uppercase tracking-widest text-felix-red block">República Democrática de Félix</span>
+                                <h4 class="font-epic font-black text-lg sm:text-xl text-felix-navy leading-none mt-0.5">VISA DE ENTRADA SOBERANA</h4>
+                            </div>
+                            <span id="visa-code" class="font-mono text-xs font-bold bg-felix-navy text-felix-gold px-2.5 py-1 rounded">RDF-2026-001</span>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 text-xs sm:text-sm mb-4">
+                            <div>
+                                <span class="text-[10px] uppercase font-bold text-slate-500 block">Titular Autorizado</span>
+                                <span id="visa-display-name" class="font-bold text-felix-navy text-base">Ciudadano Visitante</span>
+                            </div>
+                            <div>
+                                <span class="text-[10px] uppercase font-bold text-slate-500 block">Fecha de Emisión</span>
+                                <span id="visa-display-date" class="font-semibold text-slate-800">--/--/----</span>
+                            </div>
+                            <div>
+                                <span class="text-[10px] uppercase font-bold text-slate-500 block">Motivo Declarado</span>
+                                <span id="visa-display-reason" class="font-semibold text-slate-800">Visita Diplomática Oficial</span>
+                            </div>
+                            <div>
+                                <span class="text-[10px] uppercase font-bold text-slate-500 block">Arancel Aduanero</span>
+                                <span id="visa-display-fee" class="font-bold text-felix-red">25 Cromos (0,50 €)</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between pt-3 border-t border-felix-navy/20">
+                            <div class="text-[10px] text-slate-600 leading-tight">
+                                Firmado por decreto de:<br>
+                                <strong class="font-epic text-felix-navy">Félix, Héroe de la Revolución</strong>
+                            </div>
+                            <button type="button" onclick="window.print()" class="px-3 py-1.5 rounded-lg bg-felix-navy text-felix-gold text-xs font-bold uppercase tracking-wider hover:bg-felix-royal transition-colors flex items-center gap-1.5">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                                Imprimir Pase
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- PIE DE PÁGINA OFICIAL -->
+    <footer class="bg-felix-navy border-t-2 border-felix-gold/40 py-12 text-center">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center">
+            <div class="w-20 h-20 mb-4 rounded-2xl p-1.5 bg-black/80 border border-felix-gold/60 shadow-lg">
+                <img 
+                    src="Emblema de la República de Félix.png" 
+                    alt="Escudo Oficial" 
+                    class="w-full h-full object-contain"
+                    onerror="this.onerror=null; this.src='https://placehold.co/100x100/071326/d4af37?text=RDF';"
+                />
+            </div>
+            <p class="font-epic text-felix-gold font-bold text-lg tracking-wider">REPÚBLICA DEMOCRÁTICA DE FÉLIX</p>
+            <p class="text-slate-400 text-xs sm:text-sm mt-2">
+                Gobierno Soberano del Héroe que liberó la nación frente a la Dictadura de Antonia • Todos los derechos reservados en esta habitación.
+            </p>
+        </div>
+    </footer>
+
+    <!-- NOTIFICACIÓN FLOTANTE (TOAST) EN LUGAR DE ALERT() -->
+    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-felix-navy border-2 border-felix-gold text-white px-5 py-4 rounded-2xl shadow-2xl flex items-center gap-3 max-w-sm">
+        <div class="w-8 h-8 rounded-full bg-felix-gold text-felix-navy flex items-center justify-center font-bold shrink-0">✓</div>
+        <div>
+            <h5 id="toast-title" class="font-epic font-bold text-sm text-felix-gold">Notificación Oficial</h5>
+            <p id="toast-message" class="text-xs text-slate-200 mt-0.5">Operación completada con éxito.</p>
+        </div>
+    </div>
+
+    <!-- LÓGICA INTERACTIVA DE LA REPÚBLICA -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Menú móvil
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Cerrar menú móvil al hacer clic en un enlace
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+
+            // Sistema de Notificación Toast
+            const toast = document.getElementById('toast-notification');
+            const toastTitle = document.getElementById('toast-title');
+            const toastMessage = document.getElementById('toast-message');
+            let toastTimeout;
+
+            function showToast(title, message) {
+                toastTitle.textContent = title;
+                toastMessage.textContent = message;
+                toast.classList.remove('translate-y-24', 'opacity-0');
+                clearTimeout(toastTimeout);
+                toastTimeout = setTimeout(() => {
+                    toast.classList.add('translate-y-24', 'opacity-0');
+                }, 4000);
+            }
+
+            // 2. Calculadora Monetaria del Banco Central
+            // Regla: 1 Onza = 100 Cromos = 2 € = 60 minutos de videojuegos
+            const inputOnzas = document.getElementById('input-onzas');
+            const inputCromos = document.getElementById('input-cromos');
+            const inputEuros = document.getElementById('input-euros');
+            const inputMinutos = document.getElementById('input-minutos');
+            const resetCalcBtn = document.getElementById('reset-calc-btn');
+
+            function formatNum(num) {
+                return Number.isInteger(num) ? num : parseFloat(num.toFixed(2));
+            }
+
+            function updateFromOnzas(onzas) {
+                const val = Math.max(0, parseFloat(onzas) || 0);
+                inputCromos.value = formatNum(val * 100);
+                inputEuros.value = formatNum(val * 2);
+                inputMinutos.value = formatNum(val * 60);
+            }
+
+            inputOnzas.addEventListener('input', (e) => {
+                updateFromOnzas(e.target.value);
+            });
+
+            inputCromos.addEventListener('input', (e) => {
+                const cromos = Math.max(0, parseFloat(e.target.value) || 0);
+                const onzas = cromos / 100;
+                inputOnzas.value = formatNum(onzas);
+                inputEuros.value = formatNum(onzas * 2);
+                inputMinutos.value = formatNum(onzas * 60);
+            });
+
+            inputEuros.addEventListener('input', (e) => {
+                const euros = Math.max(0, parseFloat(e.target.value) || 0);
+                const onzas = euros / 2;
+                inputOnzas.value = formatNum(onzas);
+                inputCromos.value = formatNum(onzas * 100);
+                inputMinutos.value = formatNum(onzas * 60);
+            });
+
+            inputMinutos.addEventListener('input', (e) => {
+                const mins = Math.max(0, parseFloat(e.target.value) || 0);
+                const onzas = mins / 60;
+                inputOnzas.value = formatNum(onzas);
+                inputCromos.value = formatNum(onzas * 100);
+                inputEuros.value = formatNum(onzas * 2);
+            });
+
+            resetCalcBtn.addEventListener('click', () => {
+                inputOnzas.value = 1;
+                updateFromOnzas(1);
+                showToast('Banco Central', 'Tipo de cambio restablecido a 1 Onza oficial.');
+            });
+
+            // 3. Sello Interactivo de la Aduana Nacional
+            const stampBtn = document.getElementById('stamp-passport-btn');
+            const stampBadge = document.getElementById('customs-stamp-badge');
+
+            stampBtn.addEventListener('click', () => {
+                stampBadge.classList.remove('hidden', 'animate-stamp');
+                void stampBadge.offsetWidth; // Reiniciar animación CSS
+                stampBadge.classList.add('animate-stamp');
+                showToast('Aduana Nacional', '¡Pasaporte sellado! Puedes cruzar la puerta hacia la República.');
+            });
+
+            // 4. Generador de Visa Diplomática
+            const visaForm = document.getElementById('visa-form');
+            const visaDisplayDate = document.getElementById('visa-display-date');
+            const visaDisplayName = document.getElementById('visa-display-name');
+            const visaDisplayReason = document.getElementById('visa-display-reason');
+            const visaDisplayFee = document.getElementById('visa-display-fee');
+            const visaCode = document.getElementById('visa-code');
+
+            // Inicializar fecha actual
+            const today = new Date().toLocaleDateString('es-ES');
+            visaDisplayDate.textContent = today;
+
+            visaForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('visitor-name').value.trim();
+                const reason = document.getElementById('visitor-reason').value;
+                const fee = document.getElementById('visitor-fee').value;
+
+                if (!name) return;
+
+                const randomNum = Math.floor(100 + Math.random() * 900);
+                visaCode.textContent = `RDF-${new Date().getFullYear()}-${randomNum}`;
+                visaDisplayName.textContent = name;
+                visaDisplayReason.textContent = reason;
+                visaDisplayFee.textContent = fee;
+                visaDisplayDate.textContent = new Date().toLocaleDateString('es-ES');
+
+                showToast('Visa Emitida', `Salvoconducto oficial generado para ${name}.`);
+            });
+        });
+    </script>
+</body>
+</html>
